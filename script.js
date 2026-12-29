@@ -6,7 +6,7 @@ document.addEventListener('mousemove', (e) => {
 });
 
 // Typing effect for greeting
-const greetingText = "Hey Kimora! 18 tahun udah jalan bareng kamu, dan hari ini hari terindahnya. Happy birthday, sayangku! 💖";
+const greetingText = "Hey Kimora! Hari ini kamu 18 tahun. Happy birthday, sayangku! 💖";
 const greetingElement = document.querySelector('.greeting');
 let charIndex = 0;
 

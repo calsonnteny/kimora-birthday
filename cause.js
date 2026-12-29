@@ -42,11 +42,11 @@ function displayNewReason() {
     text.textContent = reason.text;
     card.appendChild(text);
     
-    const gifOverlay = document.createElement('div');
-    gifOverlay.className = 'gif-overlay';
-    gifOverlay.style.opacity = '0';
-    gifOverlay.innerHTML = `<img src="${reason.gif}" alt="Reason GIF">`;
-    card.appendChild(gifOverlay);
+    const gifContainer = document.createElement('div');
+    gifContainer.className = 'gif-container';
+    gifContainer.style.opacity = '0';
+    gifContainer.innerHTML = `<img src="${reason.gif}" alt="Reason GIF">`;
+    card.appendChild(gifContainer);
     
     reasonsContainer.appendChild(card);
     
@@ -57,7 +57,9 @@ function displayNewReason() {
     gsap.from(text, { opacity: 0, y: 20, duration: 0.5 });
     
     // Show GIF after 2s
-    gsap.to(gifOverlay, { opacity: 1, delay: 2, duration: 0.5 });
+    gsap.to(gifContainer, { opacity: 1, delay: 2, duration: 0.5, onComplete: () => {
+        shuffleButton.style.display = 'inline-block';
+    }});
     
     currentReasonIndex++;
 
