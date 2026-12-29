@@ -396,6 +396,66 @@
 
     </div>
 
+    <style>
+        /* ... (CSS yang sudah ada) ... */
+        
+        /* Kue Ulang Tahun */
+        .cake-container {
+            text-align: center;
+            margin: 3rem auto;
+            position: relative;
+        }
+        .cake {
+            width: 150px;
+            height: 100px;
+            background: #ffb6c1;
+            margin: 0 auto;
+            border-radius: 10px 10px 0 0;
+            position: relative;
+        }
+        .candle {
+            width: 10px;
+            height: 30px;
+            background: #fff;
+            margin: 0 auto;
+            position: relative;
+            top: -30px;
+        }
+        .flame {
+            width: 15px;
+            height: 20px;
+            background: orange;
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            top: -20px;
+            left: -2.5px;
+            animation: flicker 0.5s infinite alternate;
+        }
+        @keyframes flicker {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.1); opacity: 0.8; }
+        }
+        .blow-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #ff69b4;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        #wish-text {
+            font-size: 1.5rem;
+            color: #ff69b4;
+            margin-top: 20px;
+            font-family: 'Dancing Script', cursive;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ... (sparkles & hearts) ... -->
+
     <section class="final-message">
         <h2>Terima Kasih, Kimora</h2>
         <p>Setiap tawa, setiap obrolan, dan setiap momen yang kita lewati itu berharga banget buat aku. 💫<br>
@@ -403,8 +463,24 @@
             Di ulang tahun ke-18-mu, aku cuma mau kamu bahagia terus, disayang, dan semua mimpimu
             terwujud. 🌸</p>
         <p>Kamu layak dapat semua kebahagiaan di dunia ini—terus bersinar ya, sayangku. ✨</p>
-        <a href="#" class="goodbye-btn">Nanti Kita Jumpa, Janji 💝</a>
+        
+        <div class="cake-container">
+            <div class="cake">
+                <div class="candle" id="candle">
+                    <div class="flame" id="flame"></div>
+                </div>
+            </div>
+            <button class="blow-btn" id="blow-btn" onclick="blowCandle()">Tiup 🌬️</button>
+            <div id="wish-text"></div>
+        </div>
     </section>
-</body>
 
-</html>
+    <script>
+        function blowCandle() {
+            document.getElementById('flame').style.display = 'none';
+            document.getElementById('blow-btn').style.display = 'none';
+            document.getElementById('wish-text').textContent = "SEMOGA WISH YANG TELAH KAMU DOAKAN DIKABULKAN";
+            // Tambah efek asap/confetti bisa di sini
+        }
+    </script>
+</body>
