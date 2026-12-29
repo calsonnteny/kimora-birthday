@@ -26,6 +26,14 @@ const reasonsContainer = document.getElementById('reasons-container');
 const shuffleButton = document.querySelector('.shuffle-button');
 const reasonCounter = document.querySelector('.reason-counter');
 
+// Preload function
+function preloadImages(index) {
+    for (let i = index; i < Math.min(index + 2, reasons.length); i++) {
+        const img = new Image();
+        img.src = reasons[i].gif;
+    }
+}
+
 // Display new reason
 function displayNewReason() {
     if (currentReasonIndex >= reasons.length) return;
@@ -44,7 +52,6 @@ function displayNewReason() {
     
     const gifContainer = document.createElement('div');
     gifContainer.className = 'gif-container';
-    gifContainer.style.opacity = '0';
     gifContainer.innerHTML = `<img src="${reason.gif}" alt="Reason GIF">`;
     card.appendChild(gifContainer);
     
@@ -54,26 +61,26 @@ function displayNewReason() {
     reasonCounter.textContent = `${currentReasonIndex + 1} dari ${reasons.length}`;
     
     // Animate
-    gsap.from(text, { opacity: 0, y: 20, duration: 0.5 });
-    
-    // Show GIF after 2s
-    gsap.to(gifContainer, { opacity: 1, delay: 2, duration: 0.5, onComplete: () => {
-        shuffleButton.style.display = 'inline-block';
-    }});
+    gsap.from(card, { opacity: 0, duration: 0.5 });
     
     currentReasonIndex++;
+    
+    // Preload next
+    preloadImages(currentReasonIndex);
 
     // Update button
     if (currentReasonIndex === reasons.length) {
-        shuffleButton.textContent = "Selesai 💖";
+        shuffleButton.textContent = "Selesai";
         shuffleButton.onclick = () => {
             window.location.href = 'last.html';
         };
     } else {
         shuffleButton.textContent = "Lanjut";
     }
+    shuffleButton.style.display = 'inline-block';
 }
 
 // Initialize
 shuffleButton.addEventListener('click', displayNewReason);
 displayNewReason(); // Show first one immediately
+preloadImages(1); // Preload second one

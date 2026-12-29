@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiup Lilin</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        body { margin: 0; height: 100vh; background: #2c2420; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #f5f5dc; font-family: sans-serif; }
+        #wish-text { margin-top: 30px; font-size: 1.5rem; text-align: center; }
+        .blow-btn { margin-top: 30px; padding: 10px 20px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <svg width="200" height="250" viewBox="0 0 200 250">
+        <!-- Plate -->
+        <ellipse cx="100" cy="230" rx="80" ry="15" fill="#4b3621" />
+        <!-- Bottom Tier -->
+        <path d="M40 220 L160 220 L150 150 L50 150 Z" fill="#d2691e" />
+        <ellipse cx="100" cy="150" rx="50" ry="10" fill="#d2691e" />
+        <!-- Top Tier -->
+        <path d="M60 150 L140 150 L130 90 L70 90 Z" fill="#ffb6c1" />
+        <ellipse cx="100" cy="90" rx="30" ry="6" fill="#ffb6c1" />
+        <!-- Candles -->
+        <rect x="85" y="60" width="8" height="30" fill="#fff" />
+        <rect x="105" y="60" width="8" height="30" fill="#fff" />
+        <g id="flames">
+            <ellipse cx="89" cy="50" rx="5" ry="8" fill="orange" />
+            <ellipse cx="109" cy="50" rx="5" ry="8" fill="orange" />
+        </g>
+    </svg>
+    <button class="blow-btn" id="blow-btn" onclick="blow()">Tiup</button>
+    <div id="wish-text"></div>
+
+    <script>
+        function blow() {
+            document.getElementById('flames').style.display = 'none';
+            document.getElementById('blow-btn').style.display = 'none';
+            document.body.style.background = '#1a1512';
+            document.getElementById('wish-text').textContent = "SEMOGA WISH YANG TELAH KAMU DOAKAN DIKABULKAN";
+            
+            // Confetti
+            for(let i=0; i<50; i++) {
+                let c = document.createElement('div');
+                c.style.position = 'fixed'; c.style.left = '50%'; c.style.top = '50%';
+                c.style.width = '6px'; c.style.height = '6px'; c.style.background = '#ffb6c1';
+                document.body.appendChild(c);
+                gsap.to(c, { x: Math.random()*400-200, y: Math.random()*400-200, opacity: 0, duration: 2 });
+            }
+        }
+    </script>
+</body>
+</html>
