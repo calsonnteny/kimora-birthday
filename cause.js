@@ -1,23 +1,93 @@
- // Reasons database
+ // Reasons database — 18 alasan aku sayang kamu
  const reasons = [
-    { 
-        text: "You’re such a kind and wonderful person, and I feel lucky to share such a good bond with you. 💖", 
+    {
+        text: "Senyum kamu itu obatnya hari-hari beratku, cuma dari lihat foto kamu semua masalah langsung ilang. 😊",
         emoji: "🌟",
         gif: "gif1.gif"
     },
-    { 
-        text: "May your day be filled with love, laughter, and endless joy. 🌸 ", 
+    {
+        text: "Kamu sabar banget dengerin curhatku, dari yang serius sampe yang absurd juga. 💬",
         emoji: "💗",
         gif: "gif2.gif"
     },
-    { 
-        text: "Wishing you success, happiness, and everything your heart desires. ✨ ", 
+    {
+        text: "Walau jauh dan beda waktu ngobrol, kamu selalu cari cara buat tetap hadir di hari-hariku. 📱",
         emoji: "💕",
         gif: "gif1.gif"
     },
-    { 
-        text: "Stay the amazing girl you are—always spreading positivity around. Have the happiest year ahead! 🥳 ", 
+    {
+        text: "Kamu peduli sama hal-hal kecil, dan hal-hal kecil itu justru yang bikin aku merasa paling disayang. 🌸",
         emoji: "🌟",
+        gif: "gif2.gif"
+    },
+    {
+        text: "Suara kamu itu favoritku, dengerin kamu ngomong itu seperti pulang ke rumah. 🎧",
+        emoji: "💗",
+        gif: "gif1.gif"
+    },
+    {
+        text: "Kamu selalu bikin aku jadi versi terbaik diriku, tanpa kamu aku nggak akan setenang ini. ✨",
+        emoji: "💫",
+        gif: "gif2.gif"
+    },
+    {
+        text: "Kita bisa diam bareng tanpa canggung, itu hal yang nggak semua orang bisa kasih. 🤍",
+        emoji: "🌙",
+        gif: "gif1.gif"
+    },
+    {
+        text: "Kamu percaya sama mimpi-mimpiku, bahkan di saat aku sendiri meragukannya. 🌈",
+        emoji: "⭐",
+        gif: "gif2.gif"
+    },
+    {
+        text: "Setiap video call kamu, no matter how late, selalu bikin aku senyum sendiri sampai pagi. 📹",
+        emoji: "🥹",
+        gif: "gif1.gif"
+    },
+    {
+        text: "Kamu punya hati yang selembut itu, ke orang lain, ke binatang, bahkan ke aku yang kadang bandel. 🕊️",
+        emoji: "💗",
+        gif: "gif2.gif"
+    },
+    {
+        text: "Aku selalu nunggu notif dari kamu, dan tiap kali muncul, hari langsung jadi lebih baik. 🔔",
+        emoji: "💌",
+        gif: "gif1.gif"
+    },
+    {
+        text: "Kamu nggak pernah bikin aku ngerasa sendirian, bahkan dari ujung dunia yang lain. 🌍",
+        emoji: "📍",
+        gif: "gif2.gif"
+    },
+    {
+        text: "Cara kamu sayang itu beda, simple tapi selalu pas, dan selalu bikin aku merinding. 🫣",
+        emoji: "🫀",
+        gif: "gif1.gif"
+    },
+    {
+        text: "Kamu bikin rencana masa depanku selalu ada namanya, dan itu hal paling romantis yang pernah aku denger. 🗓️",
+        emoji: "💍",
+        gif: "gif2.gif"
+    },
+    {
+        text: "Kalau lagi bete sama dunia, kamu selalu tahu kata-kata yang pas buat bikin aku tenang lagi. 🍵",
+        emoji: "☕",
+        gif: "gif1.gif"
+    },
+    {
+        text: "Kamu itu aman, dan di dunia yang nggak pasti, rasa aman itu segalanya buat aku. 🏡",
+        emoji: "🛟",
+        gif: "gif2.gif"
+    },
+    {
+        text: "Batas umur 18 ini baru awal, dan aku mau jadi orang pertama yang nungguin kamu di setiap usianya ke depan. 🎂",
+        emoji: "🕯️",
+        gif: "gif1.gif"
+    },
+    {
+        text: "Dan yang paling penting: karena kamu kamu. Nggak perlu alasan lain, Kimora. 💖",
+        emoji: "💝",
         gif: "gif2.gif"
     }
 ];
@@ -65,7 +135,7 @@ function displayNewReason() {
         reasonsContainer.appendChild(card);
         
         // Update counter
-        reasonCounter.textContent = `Reason ${currentReasonIndex + 1} of ${reasons.length}`;
+        reasonCounter.textContent = `Alasan ${currentReasonIndex + 1} dari ${reasons.length}`;
         
         currentReasonIndex++;
 
@@ -76,7 +146,7 @@ function displayNewReason() {
                 duration: 0.5,
                 ease: "elastic.out",
                 onComplete: () => {
-                    shuffleButton.textContent = "Enter Our Storylane 💫";
+                    shuffleButton.textContent = "Lanjut ke Momen Kita 💫";
                     shuffleButton.classList.add('story-mode');
                     shuffleButton.addEventListener('click', () => {
                         gsap.to('body', {
